@@ -1,0 +1,212 @@
+version: v0.4
+
+project:
+  name: The Parisi overlap law for the Edwards–Anderson model in high dimension
+  authors: [P. M. Aronow]
+  responsible_maintainers: [P. M. Aronow]
+  license: MIT-0
+  description: >-
+    Consider the nearest-neighbor Gaussian Edwards–Anderson model in
+    dimension d with bond variance t/(2d) and field variance γ for fixed
+    t, γ > 0. Take a fixed positive number of deterministic windows whose
+    sizes tend to infinity and whose union eventually has graph diameter
+    at most exp(b (log d)^(21/20)) for some fixed b > 0. As d grows,
+    the overlap arrays computed from the same replicas in these windows
+    converge jointly in law to copies of a single random array. Its law is the
+    Ruelle probability cascade of the Sherrington–Kirkpatrick Parisi
+    minimizer. This holds on finite tori and in every periodic
+    infinite-volume limit. We identify the limiting conditional overlap
+    laws, derive the de Almeida–Thouless criterion for concentration,
+    and relate spin correlations, susceptibility and correlation length
+    to the variance of the minimizer.
+
+classification:
+  arxiv: [math.PR, cond-mat.dis-nn]
+  msc2020: [82B44]
+
+sources:
+  - title: The Parisi overlap law for the Edwards–Anderson model in high dimension
+    type: paper
+    location: Section 1.2, Main results
+    relationship: formalizes
+    note: >-
+      The source is an unpublished technical report without a byline
+      (Git blob 00d95eed9b4e36e1a69effa7dd099f4dc59f0462).
+      Whether these results have been formalized before is unknown.
+
+related_formalizations:
+  - id: facebookresearch/atlas-lean
+    relationship: adapts
+    note: Majorizing measures and Gaussian process estimates.
+  - id: human-ai-mathematics/kls-lean
+    relationship: adapts
+    note: Inverse-Hessian and Brascamp–Lieb estimates.
+  - id: pmaronow/slowequilibration-palomar
+    relationship: adapts
+    note: Exchangeable arrays and their Hilbert-space representation.
+  - id: google-deepmind/formal-papers
+    relationship: adapts
+    note: Finite abelian Fourier analysis.
+  - id: Jiyuan-Tan/CausalSmith
+    relationship: adapts
+    note: Entropy and concentration estimates.
+  - id: openai/math
+    relationship: adapts
+    note: Gaussian partition function moment bounds.
+  - id: hendrydong/FormalizeSampling
+    relationship: adapts
+    note: Logarithmic Sobolev inequalities.
+  - id: StatLean/Stat-Lean
+    relationship: adapts
+    note: Relative entropy and total variation.
+  - id: pmaronow/sk-mean-bias-palomar
+    relationship: adapts
+    note: Scalar Parisi estimates, stochastic calculus and nine shared modules for finite models and replicas.
+  - id: pmaronow/arbitrary-rsb-palomar
+    relationship: adapts
+    note: Nine finite-model and replica modules shared with sk-mean-bias-palomar.
+  - id: git:6931356ab7580433e6f542f5cd0e055700a0f750
+    relationship: adapts
+    note: SpinGlassOrder supplies spin, volume, inverse-Hessian and scalar estimates.
+  - id: git:4b5409b513d8ae9160b29401bff2ce6d3e95e5f1
+    relationship: adapts
+    note: The all-lean collection supplies 49 modules through slowequilibration-palomar.
+  - id: git:f8be5869193f1e9d100f46a4dbadc8ad3a52ae87
+    relationship: adapts
+    note: An unpublished exchangeable-array development supplies 40 of those 49 modules.
+  - id: LeanMachineLearning/LML
+    relationship: adapts
+    note: Integrated KL chain rule via FormalizeSampling.
+  - id: savarin/lean-stochastic-calculus
+    relationship: adapts
+    note: Stochastic calculus via sk-mean-bias-palomar.
+  - id: RemyDegenne/brownian-motion
+    relationship: adapts
+    note: Brownian motion via sk-mean-bias-palomar.
+  - id: RemyDegenne/kolmogorov_extension4
+    relationship: adapts
+    note: Kolmogorov extension via sk-mean-bias-palomar.
+  - id: or4nge19/SpinGlass
+    relationship: adapts
+    note: Gaussian and spin-glass lemmas via sk-mean-bias-palomar.
+  - id: njimaMath/research_public/RSAT
+    relationship: adapts
+    note: Gaussian integration by parts via sk-mean-bias-palomar.
+
+status:
+  scope: >-
+    ParisiSolution proves all 22 statements in Parisi.Main. Only the
+    Challenge contains placeholders. The results exclude zero field
+    and cover periodic limits on the lattice. Adapted modules retain
+    the terms in THIRD_PARTY_NOTICES.md.
+  axioms: [propext, Classical.choice, Quot.sound]
+  sorry_count: 0
+  main_results:
+    - declaration: Parisi.Main.periodic_windows
+      file: ParisiSolution.lean
+      comparator_config: comparator.json
+    - declaration: Parisi.Main.torus_windows
+      file: ParisiSolution.lean
+      comparator_config: comparator.json
+
+alignment:
+  model: >-
+    The bonds and fields are independent centered Gaussians. Spins take
+    values ±1. The torus side L is an integer at least three. Given G,
+    the random Gibbs measure, sample independent replicas. Each overlap
+    averages the product of two replicas over a nonempty finite window.
+    Write s_d(a) = exp(a (log d)^(21/20)) for any fixed a > 0. Except when
+    taking a periodic limit at fixed d, we let d tend to infinity.
+  cascade_unique: >-
+    For each probability ν on [0,1], a unique exchangeable Gram array law
+    has diagonal one, off-diagonal marginal ν and the Ghirlanda–Guerra identities.
+  recursion_unique: >-
+    The finite Gaussian recursion extends uniquely and continuously in ν
+    at each field value. Its extension is integrable under the field law.
+  minimizer_unique: >-
+    The Parisi functional has a unique minimizing probability μ on [0,1].
+    Write v for its variance.
+  directingLaw_unique: >-
+    For any ν, moments of disjoint pairs in its cascade determine the law
+    of a random pair distribution Q. A directing measure on real ℓ² exists.
+    Every unit-ball representation in a separable real Hilbert space gives
+    this same law for the conditional distribution of the inner product
+    of two conditionally independent samples.
+  periodic_exists: >-
+    At fixed d the joint laws of periodically extended disorder and Gibbs
+    measure have a weak limit along some strictly increasing sequence of sides.
+  periodic_isGibbs: >-
+    Under each such limit the disorder has the prescribed product law
+    and the spin measure satisfies the Gibbs identities almost surely.
+  periodic_windows: >-
+    The joint array limit in the abstract holds for every choice of periodic
+    limit in each dimension and each fixed positive number of windows.
+    Windows may overlap or coincide.
+  torus_global: >-
+    Whole-torus overlaps converge to the cascade of μ uniformly for L ≤ s_d(a),
+    tested on finite blocks by continuous functions.
+  torus_windows: >-
+    The same joint window limit as on the lattice holds for every sequence
+    of torus sides, under the size and diameter conditions in the abstract.
+  torus_neighborhood: >-
+    For the window of all nearest neighbors of a site, the same finite-block
+    limit holds uniformly over all sides and centers.
+  conditional_windows: >-
+    In both window results the laws of pair overlaps given G converge jointly
+    in distribution, in the weak topology, to copies of the same Q for ν = μ.
+  conditional_support: >-
+    Almost surely Q has the support of μ in [−1,1].
+  variance_split: >-
+    In each such window and for any continuous test f on [−1,1], the variance
+    of E[f(W) | G] tends to Var_μ(f)/3, where W is the pair overlap.
+    The expectation of Var(f(W) | G) tends to 2 Var_μ(f)/3.
+  positive_bands: >-
+    Given finitely many open intervals of positive μ-mass and δ > 0,
+    one c > 0 works for all window counts and admissible sequences.
+    For each window, eventually all those intervals have conditional
+    mass greater than c with probability at least 1 − δ.
+  pair_limits: >-
+    Uniformly over all periodic limits and tori and distinct sites at
+    distance at most s_d(a), the mean squared two-point function tends
+    to the second moment of μ and the mean squared Gibbs covariance to v/3.
+  infinite_chi_lower: >-
+    Susceptibility sums the mean squared Gibbs covariance from the origin
+    to all sites. If v > 0, lattice susceptibility is eventually at least
+    s_d(a)^d in every periodic limit.
+  torus_chi_density: >-
+    Torus susceptibility divided by L^d tends to v/3 uniformly for L ≤ s_d(a).
+  fixedPoint_unique: >-
+    For standard normal Z, a unique q in (0,1) solves q = E[tanh²(X)]
+    with X = √(γ + tq) Z. Put A = t E[sech⁴(X)].
+  at_gt: >-
+    If A > 1 then v > 0. For the overlap itself the two variance limits
+    v/3 and 2v/3 hold in admissible windows and on whole tori with
+    L eventually at most s_d(a).
+  at_le: >-
+    If A ≤ 1 then μ is the point mass at q. Off-diagonal overlaps converge
+    to q in mean square in admissible windows and in nearest-neighbor
+    windows, uniformly over all sides and centers in the latter case.
+  global_l2_all_sides: >-
+    For A ≤ 1 the same mean-square convergence holds on whole tori
+    uniformly over all sides.
+  correlation_length: >-
+    For v > 0 let ξ be the least positive distance from the origin at which
+    some site has mean squared Gibbs covariance at most v/6, or infinity
+    if none exists. For every sequence of periodic limits,
+    log ξ / (log d)^(21/20) tends to positive infinity.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Fable 5.2 coordinated the formalization. GPT-6.3 Astra
+        planned and checked the proofs and integrated the development.
+        Claude Haiku 5.5 and GPT-6 Luna proved individual lemmas.
+        Claude Opus 5.5 ported existing code and wrote tools.
+
+review:
+  status: agent-reviewed
+  reviewers: [GPT-6.3 Astra, Claude Fable 5.2]
+  notes: >-
+    Both agents checked all 22 statements against the technical report.
+    No independent human or peer review is claimed.

@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ParisiChallenge",
+  "solution_module": "ParisiSolution",
+  "theorem_names": [
+    "Parisi.Main.cascade_unique",
+    "Parisi.Main.recursion_unique",
+    "Parisi.Main.minimizer_unique",
+    "Parisi.Main.directingLaw_unique",
+    "Parisi.Main.periodic_exists",
+    "Parisi.Main.periodic_isGibbs",
+    "Parisi.Main.periodic_windows",
+    "Parisi.Main.torus_global",
+    "Parisi.Main.torus_windows",
+    "Parisi.Main.torus_neighborhood",
+    "Parisi.Main.conditional_windows",
+    "Parisi.Main.conditional_support",
+    "Parisi.Main.variance_split",
+    "Parisi.Main.positive_bands",
+    "Parisi.Main.pair_limits",
+    "Parisi.Main.infinite_chi_lower",
+    "Parisi.Main.torus_chi_density",
+    "Parisi.Main.fixedPoint_unique",
+    "Parisi.Main.at_gt",
+    "Parisi.Main.at_le",
+    "Parisi.Main.global_l2_all_sides",
+    "Parisi.Main.correlation_length"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
